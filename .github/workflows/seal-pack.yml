@@ -1,0 +1,20 @@
+name: seal-pack
+on:
+  workflow_dispatch:
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "15"
+      - name: Pack
+        run: |
+          npm pack --ignore-scripts
+          tar tzvf bn.js-4.12.2.tgz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bn.js-4.12.2.tgz
+          path: bn.js-4.12.2.tgz
